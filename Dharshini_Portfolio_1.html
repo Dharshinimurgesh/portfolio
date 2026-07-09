@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dharshini M — AI/ML Engineer in Training</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1F3A;
+    --navy-2:#122A4D;
+    --steel:#2C5F8A;
+    --teal:#0E7C7B;
+    --ink:#16202E;
+    --slate:#5B6B7F;
+    --paper:#F7F8FA;
+    --ice:#EBF0F5;
+    --line:#DAE2EA;
+    --white:#FFFFFF;
+    --shadow: 0 1px 2px rgba(11,31,58,0.06), 0 8px 24px rgba(11,31,58,0.06);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Source Serif 4',serif;
+    color:var(--navy);
+    margin:0;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  /* ---------- NAV ---------- */
+  header.site-nav{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(247,248,250,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1120px;
+    margin:0 auto;
+    padding:18px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .nav-brand{
+    font-family:'Source Serif 4',serif;
+    font-weight:600;
+    font-size:19px;
+    color:var(--navy);
+    letter-spacing:0.01em;
+  }
+  .nav-brand span{color:var(--teal);}
+  nav.nav-links{
+    display:flex;
+    gap:32px;
+  }
+  nav.nav-links a{
+    font-size:14px;
+    font-weight:500;
+    color:var(--slate);
+    padding:6px 2px;
+    border-bottom:2px solid transparent;
+    transition:color .18s ease, border-color .18s ease;
+  }
+  nav.nav-links a:hover, nav.nav-links a:focus-visible{
+    color:var(--navy);
+    border-bottom-color:var(--teal);
+    outline:none;
+  }
+  .nav-cta{
+    font-size:13px;
+    font-weight:600;
+    background:var(--navy);
+    color:var(--white) !important;
+    padding:9px 18px;
+    border-radius:2px;
+    transition:background .18s ease;
+  }
+  .nav-cta:hover{background:var(--steel);}
+  .menu-toggle{
+    display:none;
+    background:none;
+    border:1px solid var(--line);
+    border-radius:4px;
+    width:40px;
+    height:40px;
+    cursor:pointer;
+    align-items:center;
+    justify-content:center;
+  }
+  .menu-toggle span, .menu-toggle span::before, .menu-toggle span::after{
+    content:'';
+    display:block;
+    width:18px;
+    height:2px;
+    background:var(--navy);
+    position:relative;
+    transition:transform .2s ease, opacity .2s ease;
+  }
+  .menu-toggle span::before{position:absolute; top:-6px;}
+  .menu-toggle span::after{position:absolute; top:6px;}
+
+  /* ---------- HERO ---------- */
+  section.hero{
+    padding:88px 0 72px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:56px;
+    align-items:start;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.12em;
+    color:var(--teal);
+    text-transform:uppercase;
+    margin-bottom:18px;
+    display:block;
+  }
+  .hero h1{
+    font-size:46px;
+    line-height:1.14;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .hero-sub{
+    margin-top:22px;
+    font-size:16.5px;
+    line-height:1.7;
+    color:var(--slate);
+    max-width:52ch;
+  }
+  .hero-actions{
+    margin-top:34px;
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:12px 22px;
+    font-size:14px;
+    font-weight:600;
+    border-radius:2px;
+    transition:background .18s ease, color .18s ease, border-color .18s ease;
+  }
+  .btn-primary{
+    background:var(--navy);
+    color:var(--white);
+  }
+  .btn-primary:hover{background:var(--steel);}
+  .btn-outline{
+    border:1px solid var(--navy);
+    color:var(--navy);
+  }
+  .btn-outline:hover{background:var(--navy); color:var(--white);}
+
+  /* Fact sheet card */
+  .fact-card{
+    background:var(--navy);
+    color:var(--white);
+    border-radius:4px;
+    padding:34px 30px;
+    box-shadow:var(--shadow);
+  }
+  .fact-card .fc-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:#8FB0CE;
+    margin-bottom:22px;
+  }
+  .fc-row{
+    display:flex;
+    justify-content:space-between;
+    padding:13px 0;
+    border-top:1px solid rgba(255,255,255,0.12);
+    font-size:13.5px;
+  }
+  .fc-row:first-of-type{border-top:none;}
+  .fc-row dt{color:#A9C0D6; font-weight:500;}
+  .fc-row dd{margin:0; color:var(--white); font-weight:600; text-align:right;}
+  .fc-status{
+    margin-top:22px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:13px;
+    color:#8FE0C8;
+  }
+  .fc-dot{
+    width:7px;height:7px;border-radius:50%;
+    background:#3FD79B;
+    box-shadow:0 0 0 3px rgba(63,215,155,0.22);
+  }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section{padding:72px 0;}
+  .section + .section{border-top:1px solid var(--line);}
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:40px;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .section-head h2{font-size:28px; font-weight:600;}
+  .section-num{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    color:var(--slate);
+  }
+  .section-intro{
+    color:var(--slate);
+    font-size:15.5px;
+    line-height:1.7;
+    max-width:64ch;
+    margin-bottom:0;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-body p{
+    font-size:16px;
+    line-height:1.8;
+    color:#2C3A4E;
+    max-width:70ch;
+  }
+  .about-body p + p{margin-top:16px;}
+
+  /* ---------- SKILLS MATRIX ---------- */
+  .matrix{
+    border-top:1px solid var(--line);
+  }
+  .matrix-row{
+    display:grid;
+    grid-template-columns:220px 1fr;
+    border-bottom:1px solid var(--line);
+    padding:18px 0;
+    gap:24px;
+  }
+  .matrix-row .m-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    color:var(--navy);
+    font-weight:500;
+    letter-spacing:0.02em;
+    padding-top:4px;
+  }
+  .m-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .m-tag{
+    font-size:13px;
+    padding:6px 12px;
+    background:var(--ice);
+    border:1px solid var(--line);
+    border-radius:2px;
+    color:#243449;
+    font-weight:500;
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .case{
+    border:1px solid var(--line);
+    background:var(--white);
+    border-radius:4px;
+    margin-bottom:22px;
+    overflow:hidden;
+  }
+  .case-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:24px 28px;
+    border-bottom:1px solid var(--line);
+    background:var(--ice);
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .case-head h3{font-size:20px; font-weight:600;}
+  .case-tags{display:flex; gap:8px; flex-wrap:wrap;}
+  .case-tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    padding:5px 10px;
+    border:1px solid var(--steel);
+    color:var(--steel);
+    border-radius:2px;
+    background:var(--white);
+  }
+  .case-body{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+  }
+  .case-col{
+    padding:24px 28px;
+    border-left:1px solid var(--line);
+  }
+  .case-col:first-child{border-left:none;}
+  .case-col .cc-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--teal);
+    margin-bottom:10px;
+    display:block;
+  }
+  .case-col p{
+    font-size:14.5px;
+    line-height:1.65;
+    color:#3A4A5E;
+    margin:0;
+  }
+
+  /* ---------- EDUCATION TIMELINE ---------- */
+  .timeline{
+    position:relative;
+    padding-left:28px;
+  }
+  .timeline::before{
+    content:'';
+    position:absolute;
+    left:5px; top:6px; bottom:6px;
+    width:1px;
+    background:var(--line);
+  }
+  .tl-item{
+    position:relative;
+    padding-bottom:34px;
+  }
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:'';
+    position:absolute;
+    left:-28px; top:5px;
+    width:11px; height:11px;
+    border-radius:50%;
+    background:var(--white);
+    border:2px solid var(--teal);
+  }
+  .tl-item h3{font-size:17px; font-weight:600;}
+  .tl-meta{
+    font-size:13px;
+    color:var(--slate);
+    margin-top:4px;
+  }
+  .tl-badge{
+    display:inline-block;
+    margin-top:10px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    padding:4px 10px;
+    background:var(--ice);
+    border:1px solid var(--line);
+    color:var(--navy);
+    border-radius:2px;
+  }
+
+  /* ---------- CERTIFICATIONS ---------- */
+  .cert-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:14px;
+  }
+  .cert-card{
+    border:1px solid var(--line);
+    background:var(--white);
+    padding:18px 18px;
+    border-radius:4px;
+    font-size:13.5px;
+    font-weight:500;
+    color:#243449;
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+  }
+  .cert-mark{
+    flex-shrink:0;
+    width:18px;height:18px;
+    margin-top:1px;
+    color:var(--teal);
+  }
+
+  /* ---------- FOOTER / CONTACT ---------- */
+  footer.contact{
+    background:var(--navy);
+    color:var(--white);
+    padding:72px 0 36px;
+  }
+  .contact-inner{
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:48px;
+  }
+  footer.contact h2{
+    color:var(--white);
+    font-size:30px;
+    font-weight:600;
+    max-width:14ch;
+  }
+  footer.contact .foot-sub{
+    color:#A9C0D6;
+    font-size:15px;
+    margin-top:14px;
+    max-width:42ch;
+    line-height:1.7;
+  }
+  .contact-list{
+    list-style:none;
+    padding:0; margin:0;
+  }
+  .contact-list li{
+    border-bottom:1px solid rgba(255,255,255,0.12);
+    padding:16px 0;
+  }
+  .contact-list li:first-child{padding-top:0;}
+  .contact-list a, .contact-list span{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:14.5px;
+  }
+  .contact-list .cl-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:#7C9AB8;
+  }
+  .contact-list a{color:var(--white); font-weight:500; transition:color .18s ease;}
+  .contact-list a:hover{color:#8FE0C8;}
+  .foot-bottom{
+    margin-top:56px;
+    padding-top:24px;
+    border-top:1px solid rgba(255,255,255,0.12);
+    display:flex;
+    justify-content:space-between;
+    font-size:12.5px;
+    color:#7C9AB8;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .case-body{grid-template-columns:1fr;}
+    .case-col{border-left:none; border-top:1px solid var(--line);}
+    .case-col:first-child{border-top:none;}
+    .cert-grid{grid-template-columns:1fr 1fr;}
+    .contact-inner{grid-template-columns:1fr;}
+    .matrix-row{grid-template-columns:1fr; gap:8px;}
+  }
+  @media (max-width: 620px){
+    .wrap{padding:0 20px;}
+    .nav-inner{padding:16px 20px;}
+    nav.nav-links{
+      position:absolute;
+      top:100%; left:0; right:0;
+      background:var(--white);
+      border-bottom:1px solid var(--line);
+      flex-direction:column;
+      padding:14px 20px;
+      gap:6px;
+      display:none;
+    }
+    nav.nav-links.open{display:flex;}
+    .nav-cta{display:none;}
+    .menu-toggle{display:flex;}
+    .hero{padding:56px 0 48px;}
+    .hero h1{font-size:32px;}
+    .section{padding:52px 0;}
+    .cert-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-brand">Dharshini M<span>.</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#skills">Technical Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#certifications">Certifications</a>
+    </nav>
+    <a href="#contact" class="nav-cta">Get in touch</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Computer Science · AI &amp; Machine Learning</span>
+        <h1>I build models that turn raw data into decisions worth trusting.</h1>
+        <p class="hero-sub">B.Tech undergraduate specializing in AI/ML with hands-on experience across classification, regression, and business-intelligence projects — from crop recommendation systems to retail sales forecasting. Looking for an internship where I can apply that toward real production problems.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="mailto:dharshinimurugesh0406@gmail.com">Email Me</a>
+          <a class="btn btn-outline" href="https://linkedin.com/in/dharshini-murugesh-9aa339323" target="_blank" rel="noopener">View LinkedIn</a>
+        </div>
+      </div>
+      <div class="fact-card">
+        <div class="fc-label">Profile Summary</div>
+        <dl style="margin:0;">
+          <div class="fc-row"><dt>Location</dt><dd>Bengaluru, Karnataka</dd></div>
+          <div class="fc-row"><dt>Program</dt><dd>B.Tech CSE, AI/ML</dd></div>
+          <div class="fc-row"><dt>Institution</dt><dd>Alliance University</dd></div>
+          <div class="fc-row"><dt>Graduation</dt><dd>2027</dd></div>
+          <div class="fc-row"><dt>CGPA</dt><dd>8.3 / 10</dd></div>
+        </dl>
+        <div class="fc-status"><span class="fc-dot"></span> Open to internship &amp; job opportunities</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>About</h2>
+        <span class="section-num">01</span>
+      </div>
+      <div class="about-body">
+        <p>I'm a Computer Science undergraduate specializing in Artificial Intelligence and Machine Learning, with a solid foundation in Python, classical ML algorithms, and data analysis. My interest sits at the intersection of clean data engineering and models that actually get used — not just accurate on paper.</p>
+        <p>Outside coursework, I've worked on end-to-end projects spanning agriculture, retail, and energy — cleaning messy datasets, comparing model families, and shipping the results as dashboards people can act on. I'm a disciplined, fast learner, and I'm currently looking for an industry setting to grow that skill set alongside experienced engineers.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Technical Skills</h2>
+        <span class="section-num">02</span>
+      </div>
+      <div class="matrix">
+        <div class="matrix-row">
+          <div class="m-label">Languages</div>
+          <div class="m-tags">
+            <span class="m-tag">Python</span><span class="m-tag">C</span><span class="m-tag">C++</span><span class="m-tag">JavaScript</span><span class="m-tag">SQL</span>
+          </div>
+        </div>
+        <div class="matrix-row">
+          <div class="m-label">ML / AI</div>
+          <div class="m-tags">
+            <span class="m-tag">scikit-learn</span><span class="m-tag">NumPy</span><span class="m-tag">Pandas</span><span class="m-tag">TensorFlow</span><span class="m-tag">Keras</span><span class="m-tag">PyTorch</span>
+          </div>
+        </div>
+        <div class="matrix-row">
+          <div class="m-label">NLP &amp; GenAI</div>
+          <div class="m-tags">
+            <span class="m-tag">NLP</span><span class="m-tag">LLMs</span><span class="m-tag">Prompt Engineering</span><span class="m-tag">Hugging Face Transformers</span><span class="m-tag">LangChain</span>
+          </div>
+        </div>
+        <div class="matrix-row">
+          <div class="m-label">Web &amp; APIs</div>
+          <div class="m-tags">
+            <span class="m-tag">Flask</span><span class="m-tag">Django</span><span class="m-tag">FastAPI</span><span class="m-tag">REST APIs</span><span class="m-tag">HTML/CSS</span>
+          </div>
+        </div>
+        <div class="matrix-row">
+          <div class="m-label">Visualization</div>
+          <div class="m-tags">
+            <span class="m-tag">Matplotlib</span><span class="m-tag">Seaborn</span><span class="m-tag">Plotly</span><span class="m-tag">Streamlit</span><span class="m-tag">Power BI</span>
+          </div>
+        </div>
+        <div class="matrix-row">
+          <div class="m-label">Database &amp; Tools</div>
+          <div class="m-tags">
+            <span class="m-tag">MySQL</span><span class="m-tag">Git</span><span class="m-tag">GitHub</span><span class="m-tag">Jupyter</span><span class="m-tag">Google Colab</span><span class="m-tag">Linux (basic)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Selected Projects</h2>
+        <span class="section-num">03</span>
+      </div>
+      <p class="section-intro" style="margin-bottom:36px;">Three projects, three domains — each framed the way I approach any ML problem: understand the constraint, choose the right model family, and ship something usable.</p>
+
+      <!-- Project 1 -->
+      <div class="case">
+        <div class="case-head">
+          <h3>AI-Driven Crop Recommendation System</h3>
+          <div class="case-tags"><span class="case-tag">PYTHON</span><span class="case-tag">SCIKIT-LEARN</span><span class="case-tag">CLASSIFICATION</span></div>
+        </div>
+        <div class="case-body">
+          <div class="case-col">
+            <span class="cc-label">Challenge</span>
+            <p>Farmers need a reliable, data-backed way to choose which crop suits a given plot, rather than relying on guesswork or tradition alone.</p>
+          </div>
+          <div class="case-col">
+            <span class="cc-label">Approach</span>
+            <p>Built a multi-class classification model on soil nutrients, pH, temperature, and rainfall data, benchmarking LightGBM, XGBoost, and Random Forest with feature selection.</p>
+          </div>
+          <div class="case-col">
+            <span class="cc-label">Result</span>
+            <p>A model that recommends the most suitable crop per region, improving on manual, experience-based selection.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="case">
+        <div class="case-head">
+          <h3>BigMart Sales Prediction</h3>
+          <div class="case-tags"><span class="case-tag">PANDAS</span><span class="case-tag">SCIKIT-LEARN</span><span class="case-tag">STREAMLIT</span></div>
+        </div>
+        <div class="case-body">
+          <div class="case-col">
+            <span class="cc-label">Challenge</span>
+            <p>Retail outlets need forward visibility into store-level product sales to plan inventory and avoid stockouts or overstock.</p>
+          </div>
+          <div class="case-col">
+            <span class="cc-label">Approach</span>
+            <p>Built an end-to-end pipeline covering data cleaning, feature engineering, regression modelling, and hyperparameter tuning.</p>
+          </div>
+          <div class="case-col">
+            <span class="cc-label">Result</span>
+            <p>Deployed an interactive Streamlit dashboard delivering real-time sales predictions, visualised with Matplotlib and Plotly.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="case">
+        <div class="case-head">
+          <h3>Electric Vehicles Market Analysis</h3>
+          <div class="case-tags"><span class="case-tag">POWER BI</span><span class="case-tag">POWER QUERY</span><span class="case-tag">DAX</span></div>
+        </div>
+        <div class="case-body">
+          <div class="case-col">
+            <span class="cc-label">Challenge</span>
+            <p>Stakeholders needed a clear view of shifting EV market trends to inform strategic and business decisions.</p>
+          </div>
+          <div class="case-col">
+            <span class="cc-label">Approach</span>
+            <p>Cleaned and transformed EV market datasets in Power Query, then built interactive dashboards in Power BI using DAX-driven KPIs.</p>
+          </div>
+          <div class="case-col">
+            <span class="cc-label">Result</span>
+            <p>Delivered dashboards that surface data-driven insights directly usable in business decision-making.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="section" id="education">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Education</h2>
+        <span class="section-num">04</span>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <h3>B.Tech — Computer Science Engineering (AI/ML Specialisation)</h3>
+          <div class="tl-meta">Alliance University, Bengaluru &nbsp;·&nbsp; 2024 – 2027 (Pursuing)</div>
+          <span class="tl-badge">CGPA 8.3 / 10</span>
+        </div>
+        <div class="tl-item">
+          <h3>Diploma — Computer Science &amp; IT Infrastructure</h3>
+          <div class="tl-meta">NTTF, E-City, Bengaluru &nbsp;·&nbsp; 2021 – 2024</div>
+          <span class="tl-badge">CGPA 9.08 / 10</span>
+        </div>
+        <div class="tl-item">
+          <h3>St. Philomena's High School</h3>
+          <div class="tl-meta">Chandapura, Bengaluru &nbsp;·&nbsp; 2021</div>
+          <span class="tl-badge">72%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section class="section" id="certifications">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Certifications &amp; Achievements</h2>
+        <span class="section-num">05</span>
+      </div>
+      <div class="cert-grid">
+        <div class="cert-card"><svg class="cert-mark" viewBox="0 0 20 20" fill="none"><path d="M4 10.5L8 14.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Microsoft Azure AI Fundamentals</div>
+        <div class="cert-card"><svg class="cert-mark" viewBox="0 0 20 20" fill="none"><path d="M4 10.5L8 14.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Oracle Cloud Infrastructure 2025 AI Foundations</div>
+        <div class="cert-card"><svg class="cert-mark" viewBox="0 0 20 20" fill="none"><path d="M4 10.5L8 14.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>NPTEL — Introduction to Machine Learning</div>
+        <div class="cert-card"><svg class="cert-mark" viewBox="0 0 20 20" fill="none"><path d="M4 10.5L8 14.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>CCNA (Modules 1, 2, 3)</div>
+        <div class="cert-card"><svg class="cert-mark" viewBox="0 0 20 20" fill="none"><path d="M4 10.5L8 14.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Coursera &amp; Infosys Springboard — AI/ML and Python</div>
+        <div class="cert-card"><svg class="cert-mark" viewBox="0 0 20 20" fill="none"><path d="M4 10.5L8 14.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Ideathon (Coimbatore) &amp; Buildathon (Bengaluru)</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- CONTACT / FOOTER -->
+<footer class="contact" id="contact">
+  <div class="wrap contact-inner">
+    <div>
+      <h2>Let's build something worth shipping.</h2>
+      <p class="foot-sub">Open to AI/ML internship and job opportunities. Reach out directly, or connect on LinkedIn — I usually reply within a day.</p>
+    </div>
+    <ul class="contact-list">
+      <li><a href="mailto:dharshinimurugesh0406@gmail.com"><span class="cl-label">Email</span> dharshinimurugesh0406@gmail.com</a></li>
+      <li><a href="tel:+918884363915"><span class="cl-label">Phone</span> +91 88843 63915</a></li>
+      <li><a href="https://linkedin.com/in/dharshini-murugesh-9aa339323" target="_blank" rel="noopener"><span class="cl-label">LinkedIn</span> /in/dharshini-murugesh</a></li>
+      <li><span><span class="cl-label">Location</span> Bengaluru, Karnataka</span></li>
+    </ul>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 Dharshini M</span>
+    <span>Built with intent, not templates.</span>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('menuToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => {
+    const isOpen = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', isOpen);
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }));
+</script>
+
+</body>
+</html>
